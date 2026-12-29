@@ -469,64 +469,68 @@ Repository paths reject NUL, CR, LF, empty paths, and oversized paths. Single qu
 
 ## Release verification
 
+Run these commands from the repository root. The library builds into `lib/` and
+`obj/<profile>/`. Tools, examples and auxiliary tests use subdirectories of
+`bin/` and `obj/`. The main test suite uses `tests/bin/` and `tests/obj/`.
+
 Preferred Ada-native runner:
 
 ```sh
 (cd tools && alr build)
-../ssh_lib_build/bin/tools/run_release_validation
+bin/tools/run_release_validation
 ```
 
 Dry-run command listing:
 
 ```sh
-../ssh_lib_build/bin/tools/run_release_validation --dry-run
+bin/tools/run_release_validation --dry-run
 ```
 
 Legacy POSIX shell wrapper:
 
 ```sh
-../ssh_lib_build/bin/tools/run_release_validation
+bin/tools/run_release_validation
 ```
 
 Expanded command sequence:
 
 ```sh
 alr build
-cd tests && alr exec -- gprbuild -P tests.gpr
-../ssh_lib_build/bin/tests/main
-cd tests && alr exec -- gprbuild -P security/security_tests.gpr
-../ssh_lib_build/bin/tests_security/test_host_key_negative
-../ssh_lib_build/bin/tests_security/test_algorithm_negative
-../ssh_lib_build/bin/tests_security/test_algorithm_security
-../ssh_lib_build/bin/tests_security/test_auth_negative
-../ssh_lib_build/bin/tests_security/test_auth_security
-../ssh_lib_build/bin/tests_security/test_auth_malformed_inputs
-../ssh_lib_build/bin/tests_security/test_packet_protection_negative
-../ssh_lib_build/bin/tests_security/test_command_quoting_negative
-../ssh_lib_build/bin/tests_security/test_binary_stream_negative
-../ssh_lib_build/bin/tests_security/test_timeout_dirty_negative
-../ssh_lib_build/bin/tests_security/test_resource_bounds
-../ssh_lib_build/bin/tests_security/test_exception_mapping
-../ssh_lib_build/bin/tests_security/test_config_security
-../ssh_lib_build/bin/tests_security/test_phase19_matrix_coverage
-../ssh_lib_build/bin/tests_security/test_phase19_invariant_coverage
-../ssh_lib_build/bin/tests_security/test_status_mapping_matrix
+(cd tests && alr exec -- gprbuild -P tests.gpr)
+tests/bin/main
+(cd tests && alr exec -- gprbuild -P security/security_tests.gpr)
+bin/tests_security/test_host_key_negative
+bin/tests_security/test_algorithm_negative
+bin/tests_security/test_algorithm_security
+bin/tests_security/test_auth_negative
+bin/tests_security/test_auth_security
+bin/tests_security/test_auth_malformed_inputs
+bin/tests_security/test_packet_protection_negative
+bin/tests_security/test_command_quoting_negative
+bin/tests_security/test_binary_stream_negative
+bin/tests_security/test_timeout_dirty_negative
+bin/tests_security/test_resource_bounds
+bin/tests_security/test_exception_mapping
+bin/tests_security/test_config_security
+bin/tests_security/test_phase19_matrix_coverage
+bin/tests_security/test_phase19_invariant_coverage
+bin/tests_security/test_status_mapping_matrix
 alr exec -- gprbuild -P tests/api_stability/api_stability.gpr
 alr exec -- gprbuild -P tests/package_smoke/package_smoke.gpr
-alr exec -- gprbuild -P tests/version_integration/version_integration.gpr
+(cd tests && alr exec -- gprbuild -P version_integration/version_integration.gpr)
 alr exec -- gprbuild -P examples/examples.gpr
-(cd tools && alr build)
-../ssh_lib_build/bin/tools/check_public_api
-../ssh_lib_build/bin/tools/check_package_tree
-../ssh_lib_build/bin/tools/check_release
-../ssh_lib_build/bin/tools/check_phase17_regressions
-../ssh_lib_build/bin/tools/check_release_manifest
-../ssh_lib_build/bin/tools/check_security
-../ssh_lib_build/bin/tools/check_no_subprocess --self-test
-../ssh_lib_build/bin/tools/check_no_subprocess
-../ssh_lib_build/bin/tools/check_binary_paths
-../ssh_lib_build/bin/tools/check_sensitive_logging --self-test
-../ssh_lib_build/bin/tools/check_sensitive_logging
+alr -C tools build
+bin/tools/check_public_api
+bin/tools/check_package_tree
+bin/tools/check_release
+bin/tools/check_phase17_regressions
+bin/tools/check_release_manifest
+bin/tools/check_security
+bin/tools/check_no_subprocess --self-test
+bin/tools/check_no_subprocess
+bin/tools/check_binary_paths
+bin/tools/check_sensitive_logging --self-test
+bin/tools/check_sensitive_logging
 ```
 
 See `docs/TESTING.md` for the full release command sequence and suite organization.
@@ -957,7 +961,7 @@ SSH_LIB_LIVE_REKEY_HOST=example.org \
 SSH_LIB_LIVE_REKEY_USER=git \
 SSH_LIB_LIVE_REKEY_REPO=repo.git \
 SSH_LIB_LIVE_REKEY_KNOWN_HOSTS=/path/to/known_hosts \
-ssh_lib_build/bin/tests_security/test_live_rekey_transport
+bin/tests_security/test_live_rekey_transport
 ```
 
 ### Automatic rekey thresholds
@@ -1442,7 +1446,7 @@ Phase 19 pass 284 adds `tests/vectors/pq/` and `test_pq_external_kats` so ML-KEM
 Side-channel assurance audit tool:
 
 ```text
-../ssh_lib_build/bin/tools/check_side_channel_assurance
+bin/tools/check_side_channel_assurance
 ```
 
 ## Phase 19 Completeness Pass 289
@@ -1478,7 +1482,7 @@ Boundary: the official NIST ACVP JSON corpus itself is not bundled in this archi
 Formal side-channel proof gate:
 
 ```text
-../ssh_lib_build/bin/tools/check_formal_side_channel_proof
+bin/tools/check_formal_side_channel_proof
 ```
 
 ### Phase 19 pass 292 hybrid/PQ readiness gate
@@ -1539,7 +1543,7 @@ Phase 19 completeness pass 315 completes the ProxyCommand support pass: subproce
 Phase 19 completeness pass 316 adds archived live ProxyCommand evidence. `test_live_proxycommand_transport` writes `SSH_LIB_LIVE_PROXYCOMMAND_REPORT` as deterministic key-value evidence with `scenario_list=`, per-scenario session/channel metadata, strict host-key metadata, token-expansion metadata, and expected-failure diagnostics. `check_live_proxycommand_report` is optional by default, but `SSH_LIB_REQUIRE_LIVE_PROXYCOMMAND_REPORT=1` requires a passing archived report and `SSH_LIB_REQUIRED_LIVE_PROXYCOMMAND_SCENARIOS` selects `BASIC`, `TOKEN`, `IPV6`, `FAILS_EARLY`, or `ALL`.
 
 The release sequence is guarded by `check_release_sequence`, which verifies that the documented deterministic release commands stay ordered and complete.
-The release toolchain guard is run with `../ssh_lib_build/bin/tools/check_release_toolchain`, and the artifact guard is run with `../ssh_lib_build/bin/tools/check_release_artifacts`. The release runner itself is covered by `check_release_runner`. The manual examples are not part of default release verification.
+The release toolchain guard is run with `bin/tools/check_release_toolchain`, and the artifact guard is run with `bin/tools/check_release_artifacts`. The release runner itself is covered by `check_release_runner`. The manual examples are not part of default release verification.
 
 ### Live runtime completion status
 

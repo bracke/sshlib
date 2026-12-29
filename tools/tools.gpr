@@ -32,8 +32,8 @@ project Tools is
       "check_sftp_v4_v6_interop_report.adb",
       "local_sshd_fixture.adb");
    --  Exec_Dir is hard-coded in several of these tools' own sources; do not move it.
-   for Object_Dir use "../../ssh_lib_build/obj/tools/" & SSH_Lib_Tools_Config.Build_Profile;
-   for Exec_Dir use "../../ssh_lib_build/bin/tools";
+   for Object_Dir use "../obj/tools/" & SSH_Lib_Tools_Config.Build_Profile;
+   for Exec_Dir use "../bin/tools";
    for Create_Missing_Dirs use "True";
 
    package Compiler is

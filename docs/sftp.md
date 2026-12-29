@@ -128,10 +128,10 @@ export SSH_LIB_TEST_SFTP_V4_FILE=/tmp/ssh_lib_sftp_v4_v6.txt
 Then run the interop script:
 
 ```sh
-../ssh_lib_build/bin/tools/run_sftp_v4_v6_interop
+bin/tools/run_sftp_v4_v6_interop
 ```
 
-The script builds the tests subcrate, enables the v4-v6 fixture path, and runs the AUnit suite once for each requested version, printing a pass/fail matrix summary. Use `SSH_LIB_TEST_SFTP_V4_REQUEST_VERSION=6` for a single version or `SSH_LIB_TEST_SFTP_V4_REQUEST_VERSIONS=4,5,6` for the matrix. Set `SSH_LIB_TEST_SFTP_V4_REPORT=/path/to/report` to archive deterministic evidence, then require it with `SSH_LIB_REQUIRE_SFTP_V4_REPORT=1 ../ssh_lib_build/bin/tools/check_sftp_v4_v6_interop_report`; `SSH_LIB_REQUIRED_SFTP_V4_VERSIONS` selects the required version list and defaults to `4,5,6`. When the external server advertises `statvfs`, `limits`, or `check-file`, the live fixture also exercises those semantic extension paths and validates the typed result operation tags. This is a real interop path, but it is only as complete as the external server configured for it; the local OpenSSH fixture remains v3-only.
+The script builds the tests subcrate, enables the v4-v6 fixture path, and runs the AUnit suite once for each requested version, printing a pass/fail matrix summary. Use `SSH_LIB_TEST_SFTP_V4_REQUEST_VERSION=6` for a single version or `SSH_LIB_TEST_SFTP_V4_REQUEST_VERSIONS=4,5,6` for the matrix. Set `SSH_LIB_TEST_SFTP_V4_REPORT=/path/to/report` to archive deterministic evidence, then require it with `SSH_LIB_REQUIRE_SFTP_V4_REPORT=1 bin/tools/check_sftp_v4_v6_interop_report`; `SSH_LIB_REQUIRED_SFTP_V4_VERSIONS` selects the required version list and defaults to `4,5,6`. When the external server advertises `statvfs`, `limits`, or `check-file`, the live fixture also exercises those semantic extension paths and validates the typed result operation tags. This is a real interop path, but it is only as complete as the external server configured for it; the local OpenSSH fixture remains v3-only.
 
 ## Server role
 
@@ -195,16 +195,16 @@ The default deterministic fuzz-lite fixture includes an SFTP parser conformance 
 Build the harness and run the whole deterministic seed corpus with an evidence report:
 
 ```sh
-SSH_LIB_SFTP_FUZZ_REPORT=/tmp/sftp_fuzz_report   ../ssh_lib_build/bin/tools/run_sftp_fuzzer_seed_corpus
+SSH_LIB_SFTP_FUZZ_REPORT=/tmp/sftp_fuzz_report   bin/tools/run_sftp_fuzzer_seed_corpus
 ```
 
 Individual seeds can be run directly. Root-level seeds default to the `version` parser for backward compatibility; subdirectory seeds pass the mode explicitly:
 
 ```sh
-ssh_lib_build/bin/tests_fuzz/sftp_packet_fuzzer version tests/vectors/sftp/packet_fuzzer_seeds/version3-minimal.bin
-ssh_lib_build/bin/tests_fuzz/sftp_packet_fuzzer data tests/vectors/sftp/packet_fuzzer_seeds/data/data-abc.bin
+bin/tests_fuzz/sftp_packet_fuzzer version tests/vectors/sftp/packet_fuzzer_seeds/version3-minimal.bin
+bin/tests_fuzz/sftp_packet_fuzzer data tests/vectors/sftp/packet_fuzzer_seeds/data/data-abc.bin
 ```
 
-AFL++/honggfuzz-style runners can use `tests/vectors/sftp/packet_fuzzer_seeds` as the initial corpus and invoke `ssh_lib_build/bin/tests_fuzz/sftp_packet_fuzzer MODE @@` for the mode under test. The harness treats every ordinary parser status as success; crashes, failed runtime checks, or abnormal exits are the findings. The seed-corpus report records whether `afl-fuzz`, `honggfuzz`, or `cargo-afl` is installed, but it is deterministic regression evidence rather than a substitute for a timed coverage-guided campaign.
+AFL++/honggfuzz-style runners can use `tests/vectors/sftp/packet_fuzzer_seeds` as the initial corpus and invoke `bin/tests_fuzz/sftp_packet_fuzzer MODE @@` for the mode under test. The harness treats every ordinary parser status as success; crashes, failed runtime checks, or abnormal exits are the findings. The seed-corpus report records whether `afl-fuzz`, `honggfuzz`, or `cargo-afl` is installed, but it is deterministic regression evidence rather than a substitute for a timed coverage-guided campaign.
 
 Phase 19 completeness pass 318 extends the archived live-evidence convention beyond ProxyCommand. Live Git matrix evidence defaults to `release_artifacts/live_git_matrix_report.txt` when its guard is required without an explicit path, SFTP v4-v6 interop evidence defaults to `release_artifacts/sftp_v4_v6_interop_report.txt`, and the SFTP seed-fuzzer runner defaults to `release_artifacts/sftp_fuzzer_seed_report.txt`.

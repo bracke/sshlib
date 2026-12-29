@@ -12,8 +12,8 @@ project Examples is
       "sftp_status_diagnostics.adb",
       "sftp_check_file.adb");
    --  Exec_Dir is hard-coded in tools/check_release_artifacts.adb; do not move it.
-   for Object_Dir use "../../ssh_lib_build/obj/examples/" & SSH_Lib_Examples_Config.Build_Profile;
-   for Exec_Dir use "../../ssh_lib_build/bin/examples";
+   for Object_Dir use "../obj/examples/" & SSH_Lib_Examples_Config.Build_Profile;
+   for Exec_Dir use "../bin/examples";
    for Create_Missing_Dirs use "True";
 
    package Compiler is

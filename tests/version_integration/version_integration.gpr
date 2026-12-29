@@ -8,8 +8,8 @@ project Version_Integration is
    for Main use ("version_ssh_shape.adb", "test_version_fixture.adb", "test_version_adapter_consumption.adb");
    --  Exec_Dir is hard-coded in tools/check_release_artifacts.adb; do not move it.
    for Object_Dir use
-     "../../../ssh_lib_build/obj/version_integration/" & SSH_Lib_Version_Integration_Config.Build_Profile;
-   for Exec_Dir use "../../../ssh_lib_build/bin/version_integration";
+     "../../obj/version_integration/" & SSH_Lib_Version_Integration_Config.Build_Profile;
+   for Exec_Dir use "../../bin/version_integration";
    for Create_Missing_Dirs use "True";
 
    package Compiler is

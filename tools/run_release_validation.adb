@@ -27,7 +27,7 @@ procedure Run_Release_Validation is
    Build_Root : constant String :=
      (if Ada.Environment_Variables.Exists ("SSH_LIB_BUILD_ROOT")
       then Ada.Environment_Variables.Value ("SSH_LIB_BUILD_ROOT")
-      else "../ssh_lib_build");
+      else ".");
 
    Test_Bin     : constant String := "tests/bin";
    Security_Bin : constant String := Build_Root & "/bin/tests_security";
@@ -118,7 +118,7 @@ procedure Run_Release_Validation is
            Dir     => Root,
            Program => Alr_Path,
            Args    =>
-             [1 => new String'("-C"),
+             GNAT.OS_Lib.Argument_List'[1 => new String'("-C"),
               2 => new String'(Root),
               3 => new String'("exec"),
               4 => new String'("--"),
@@ -344,10 +344,11 @@ begin
 
       Build_Project ("tests/api_stability/api_stability.gpr");
       Build_Project ("tests/package_smoke/package_smoke.gpr");
-      Build_Project ("tests/version_integration/version_integration.gpr");
+      Build_Tests_Project ("version_integration/version_integration.gpr");
       Run_Binary (Version_Bin & "/test_version_adapter_consumption");
       Build_Project ("examples/examples.gpr");
-      Build_Project ("tools/tools.gpr");
+      Run_Command
+        ("alr", [1 => new String'("-C"), 2 => new String'("tools"), 3 => new String'("build")]);
       Run_Tools;
    end if;
 

@@ -1,6 +1,4 @@
 # Build outputs
-ssh_lib_build/
-../ssh_lib_build/
 obj/
 lib/
 bin/

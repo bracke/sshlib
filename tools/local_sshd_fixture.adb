@@ -327,7 +327,7 @@ procedure Local_SSHD_Fixture is
       Ada.Text_IO.Put (Read_File (Env_File));
       Ada.Text_IO.Put_Line ("# run: source " & Env_File & " && cd tests && alr exec -- ./bin/main");
       Ada.Text_IO.Put_Line ("# strict success mode: export SSH_LIB_TEST_SSHD_STRICT=1 before running");
-      Ada.Text_IO.Put_Line ("# stop: ../ssh_lib_build/bin/tools/local_sshd_fixture stop");
+      Ada.Text_IO.Put_Line ("# stop: bin/tools/local_sshd_fixture stop");
    end Start_Fixture;
 
    Command : constant String :=

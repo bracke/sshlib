@@ -51,19 +51,19 @@ The preferred Ada-native release verification entry point is:
 
 ```sh
 (cd tools && alr build)
-../ssh_lib_build/bin/tools/run_release_validation
+bin/tools/run_release_validation
 ```
 
 The Ada runner can also print the exact deterministic sequence without executing it:
 
 ```sh
-../ssh_lib_build/bin/tools/run_release_validation --dry-run
+bin/tools/run_release_validation --dry-run
 ```
 
 The legacy shell wrapper remains available for POSIX environments:
 
 ```sh
-../ssh_lib_build/bin/tools/run_release_validation
+bin/tools/run_release_validation
 ```
 
 Both runners check the required Ada/Alire tools first, build every required GPR project, run the integrated and split security executables, then run all release/audit guards. They fail closed if the toolchain or an expected executable is missing. Neither runner enables public-network live tests; those remain controlled by their explicit environment gates. The expanded sequence below is the command-by-command form that the runners execute.
@@ -72,81 +72,80 @@ Both runners check the required Ada/Alire tools first, build every required GPR 
 
 ```sh
 alr build
-cd tests && alr exec -- gprbuild -P tests.gpr
-../ssh_lib_build/bin/tests/main
-cd tests && alr exec -- gprbuild -P security/security_tests.gpr
-alr exec -- gprbuild -P tests/security/security_tests.gpr
-../ssh_lib_build/bin/tests_security/test_host_key_negative
-../ssh_lib_build/bin/tests_security/test_algorithm_negative
-../ssh_lib_build/bin/tests_security/test_algorithm_security
-../ssh_lib_build/bin/tests_security/test_crypto_primitives
-../ssh_lib_build/bin/tests_security/test_pq_external_kats
-../ssh_lib_build/bin/tests_security/test_hybrid_pq_readiness
-../ssh_lib_build/bin/tests_security/test_hybrid_pq_openssh_transcripts
-../ssh_lib_build/bin/tests_security/test_side_channel_assurance
-../ssh_lib_build/bin/tests_security/test_auth_negative
-../ssh_lib_build/bin/tests_security/test_packet_protection_negative
-../ssh_lib_build/bin/tests_security/test_command_quoting_negative
-../ssh_lib_build/bin/tests_security/test_binary_stream_negative
-../ssh_lib_build/bin/tests_security/test_timeout_dirty_negative
-../ssh_lib_build/bin/tests_security/test_resource_bounds
-../ssh_lib_build/bin/tests_security/test_exception_mapping
-../ssh_lib_build/bin/tests_security/test_config_security
-../ssh_lib_build/bin/tests_security/test_auth_security
-../ssh_lib_build/bin/tests_security/test_auth_malformed_inputs
-../ssh_lib_build/bin/tests_security/test_agent_transport_security
-../ssh_lib_build/bin/tests_security/test_live_channel_transport
-../ssh_lib_build/bin/tests_security/test_live_git_e2e
-../ssh_lib_build/bin/tests_security/test_live_git_interop_matrix
-../ssh_lib_build/bin/tests_security/test_live_proxycommand_transport
-../ssh_lib_build/bin/tests_security/test_live_proxyjump_transport
-../ssh_lib_build/bin/tests_security/test_live_rekey_transport
-../ssh_lib_build/bin/tests_security/test_transport_messages
-../ssh_lib_build/bin/tests_security/test_fuzz_lite
-../ssh_lib_build/bin/tests_security/test_hostile_transcripts
-../ssh_lib_build/bin/tests_security/test_session_open_success_security
-../ssh_lib_build/bin/tests_security/test_open_runtime_security
-../ssh_lib_build/bin/tests_security/test_phase19_matrix_coverage
-../ssh_lib_build/bin/tests_security/test_phase19_invariant_coverage
-../ssh_lib_build/bin/tests_security/test_status_mapping_matrix
-../ssh_lib_build/bin/tests_security/test_phase19_context_compliance
+(cd tests && alr exec -- gprbuild -P tests.gpr)
+tests/bin/main
+(cd tests && alr exec -- gprbuild -P security/security_tests.gpr)
+bin/tests_security/test_host_key_negative
+bin/tests_security/test_algorithm_negative
+bin/tests_security/test_algorithm_security
+bin/tests_security/test_crypto_primitives
+bin/tests_security/test_pq_external_kats
+bin/tests_security/test_hybrid_pq_readiness
+bin/tests_security/test_hybrid_pq_openssh_transcripts
+bin/tests_security/test_side_channel_assurance
+bin/tests_security/test_auth_negative
+bin/tests_security/test_packet_protection_negative
+bin/tests_security/test_command_quoting_negative
+bin/tests_security/test_binary_stream_negative
+bin/tests_security/test_timeout_dirty_negative
+bin/tests_security/test_resource_bounds
+bin/tests_security/test_exception_mapping
+bin/tests_security/test_config_security
+bin/tests_security/test_auth_security
+bin/tests_security/test_auth_malformed_inputs
+bin/tests_security/test_agent_transport_security
+bin/tests_security/test_live_channel_transport
+bin/tests_security/test_live_git_e2e
+bin/tests_security/test_live_git_interop_matrix
+bin/tests_security/test_live_proxycommand_transport
+bin/tests_security/test_live_proxyjump_transport
+bin/tests_security/test_live_rekey_transport
+bin/tests_security/test_transport_messages
+bin/tests_security/test_fuzz_lite
+bin/tests_security/test_hostile_transcripts
+bin/tests_security/test_session_open_success_security
+bin/tests_security/test_open_runtime_security
+bin/tests_security/test_phase19_matrix_coverage
+bin/tests_security/test_phase19_invariant_coverage
+bin/tests_security/test_status_mapping_matrix
+bin/tests_security/test_phase19_context_compliance
 alr exec -- gprbuild -P tests/api_stability/api_stability.gpr
 alr exec -- gprbuild -P tests/package_smoke/package_smoke.gpr
-alr exec -- gprbuild -P tests/version_integration/version_integration.gpr
-../ssh_lib_build/bin/version_integration/test_version_adapter_consumption
+(cd tests && alr exec -- gprbuild -P version_integration/version_integration.gpr)
+bin/version_integration/test_version_adapter_consumption
 alr exec -- gprbuild -P examples/examples.gpr
 # Optional only; may contact a user-supplied public SSH server.
 # alr exec -- gprbuild -P examples/manual_examples.gpr
-(cd tools && alr build)
-../ssh_lib_build/bin/tools/check_release_toolchain
-../ssh_lib_build/bin/tools/check_release_artifacts
-../ssh_lib_build/bin/tools/check_release_sequence
-../ssh_lib_build/bin/tools/check_release_runner
-../ssh_lib_build/bin/tools/check_public_api
-../ssh_lib_build/bin/tools/check_package_tree
+alr -C tools build
+bin/tools/check_release_toolchain
+bin/tools/check_release_artifacts
+bin/tools/check_release_sequence
+bin/tools/check_release_runner
+bin/tools/check_public_api
+bin/tools/check_package_tree
 # In a source checkout, check_package_tree skips VCS/build artifacts such as
-# .git, bin, obj, and transient tmp/log files. Set
+# .git, bin, lib, obj, and transient tmp/log files. Set
 # SSH_LIB_PACKAGE_TREE_STRICT=1 when running it against a prepared package tree
 # to require those artifacts to be absent.
-../ssh_lib_build/bin/tools/check_release
-../ssh_lib_build/bin/tools/check_compile_preflight
-../ssh_lib_build/bin/tools/check_phase17_regressions
-../ssh_lib_build/bin/tools/check_release_manifest
-../ssh_lib_build/bin/tools/check_release_package
-../ssh_lib_build/bin/tools/check_security
-../ssh_lib_build/bin/tools/check_side_channel_assurance
-../ssh_lib_build/bin/tools/check_formal_side_channel_proof
-../ssh_lib_build/bin/tools/check_pq_hybrid_state
-../ssh_lib_build/bin/tools/check_hybrid_pq_readiness
-../ssh_lib_build/bin/tools/check_phase19_context
-../ssh_lib_build/bin/tools/check_runtime_boundaries
-../ssh_lib_build/bin/tools/check_live_git_matrix_report
-../ssh_lib_build/bin/tools/check_live_proxycommand_report
-../ssh_lib_build/bin/tools/check_binary_paths
-../ssh_lib_build/bin/tools/check_no_subprocess --self-test
-../ssh_lib_build/bin/tools/check_no_subprocess
-../ssh_lib_build/bin/tools/check_sensitive_logging --self-test
-../ssh_lib_build/bin/tools/check_sensitive_logging
+bin/tools/check_release
+bin/tools/check_compile_preflight
+bin/tools/check_phase17_regressions
+bin/tools/check_release_manifest
+bin/tools/check_release_package
+bin/tools/check_security
+bin/tools/check_side_channel_assurance
+bin/tools/check_formal_side_channel_proof
+bin/tools/check_pq_hybrid_state
+bin/tools/check_hybrid_pq_readiness
+bin/tools/check_phase19_context
+bin/tools/check_runtime_boundaries
+bin/tools/check_live_git_matrix_report
+bin/tools/check_live_proxycommand_report
+bin/tools/check_binary_paths
+bin/tools/check_no_subprocess --self-test
+bin/tools/check_no_subprocess
+bin/tools/check_sensitive_logging --self-test
+bin/tools/check_sensitive_logging
 ```
 
 If the local build directory is changed, adjust executable paths accordingly. The release guard checks public API text, secure defaults, documentation markers, absence of C/C-family sources, absence of subprocess fallback markers in library sources, obvious Ada keyword identifier violations, and Phase 19 security release-path integration.
@@ -238,7 +237,7 @@ The manual examples are optional and may require user-supplied SSH hosts or real
 The split security suite includes:
 
 ```sh
-../ssh_lib_build/bin/tests_security/test_crypto_primitives
+bin/tests_security/test_crypto_primitives
 ```
 
 This runner checks group14 Diffie-Hellman shared-secret agreement, group16 KEX selection/runtime guards, and RSA SHA-256/SHA-512 signature verification with deterministic vectors. Pass 70 extends this with a positive RSA SHA-512 vector and tamper-negative coverage. Later passes add SHA-1 compatibility coverage where it is deliberately ordered last.
@@ -248,8 +247,8 @@ This runner checks group14 Diffie-Hellman shared-secret agreement, group16 KEX s
 `test_agent_transport_security` is part of the mandatory Phase 19 security release path. It covers the Ada ssh-agent transport/client boundary: empty `SSH_AUTH_SOCK` rejection, zero-timeout mapping, closed-connection read/write failures, idempotent close, high-level identity and signature client cleanup, and pre-transport rejection of legacy `ssh-rsa` signing. The production transport backend uses GNAT.Sockets Unix-domain sockets and OpenSSH agent length framing; the test remains deterministic and does not require a real user agent.
 
 ```sh
-../ssh_lib_build/bin/tests_security/test_agent_transport_security
-../ssh_lib_build/bin/tests_security/test_live_channel_transport
+bin/tests_security/test_agent_transport_security
+bin/tests_security/test_live_channel_transport
 ```
 
 
@@ -259,7 +258,7 @@ The mandatory security release path includes `test_live_channel_transport`. This
 
 ## Phase 19 Completeness Pass 31 — release execution guards
 
-`check_release_toolchain` and `check_release_artifacts` are part of the release command sequence. The toolchain guard reports missing `alr`, `gprbuild`, `gnatmake`, or `gcc` before the release run is trusted. The artifact guard runs after the project builds and verifies that the expected integrated test executable, split security executables, version-integration executables, examples, and audit tools exist in `../ssh_lib_build/bin/...`.
+`check_release_toolchain` and `check_release_artifacts` are part of the release command sequence. The toolchain guard reports missing `alr`, `gprbuild`, `gnatmake`, or `gcc` before the release run is trusted. The artifact guard runs after the project builds and verifies that the main test executable exists at `tests/bin/main` and the auxiliary executables exist under `bin/`.
 
 These guards are intentionally non-networked and deterministic. They do not invoke `ssh`, `git`, a shell fallback, or public-network fixtures. They also do not replace the actual test executions listed above; they make missing build outputs an explicit release failure.
 
@@ -273,7 +272,7 @@ These guards are intentionally non-networked and deterministic. They do not invo
 
 `test_phase19_context_compliance` and `check_phase19_context` compare the release tree against the original Phase 19 implementation context from this chat. They assert that required hardening packages, security suites, documentation sections, default-release commands, binary sentinel coverage, status mappings, and explicit live-runtime limitations remain present. This guard is intentionally deterministic and does not contact a network or read real user SSH state.
 
-../ssh_lib_build/bin/tests_security/test_open_runtime_security
+bin/tests_security/test_open_runtime_security
 
 `test_open_runtime_security` runs `SSH_Lib.Tests.Fixtures.Open_Runtime.Assert_Public_Open_Runtime_Gates`. It calls the public `Sessions.Open` function for the deterministic local runtime host `transcript.example.test`, verifies that `Ok` publishes a fully open/encrypted/host-trusted/authenticated state, and verifies that ordinary non-fixture hosts enter the live DNS/TCP/identification/KEXINIT boundary. Later passes extend that path through KEX, known-host trust, userauth, and retained channel setup; remaining tests still mark channel-owned stream data as follow-up work.
 
@@ -384,7 +383,7 @@ export SSH_LIB_LIVE_GIT_PORT=22
 export SSH_LIB_LIVE_GIT_KNOWN_HOSTS="$HOME/.ssh/known_hosts"
 export SSH_LIB_LIVE_GIT_IDENTITY="$HOME/.ssh/id_ed25519"
 export SSH_LIB_LIVE_GIT_SERVICE=upload-pack
-../ssh_lib_build/bin/tests_security/test_live_git_e2e
+bin/tests_security/test_live_git_e2e
 ```
 
 
@@ -458,7 +457,7 @@ Phase 19 pass 284 adds `test_pq_external_kats` and the `tests/vectors/pq/` manif
 Side-channel assurance audit tool:
 
 ```text
-../ssh_lib_build/bin/tools/check_side_channel_assurance
+bin/tools/check_side_channel_assurance
 ```
 
 ## Phase 19 Completeness Pass 289
@@ -494,7 +493,7 @@ Boundary: the official NIST ACVP JSON corpus itself is not bundled in this archi
 Formal side-channel proof gate:
 
 ```text
-../ssh_lib_build/bin/tools/check_formal_side_channel_proof
+bin/tools/check_formal_side_channel_proof
 ```
 
 ## Phase 19 pass 295 SNTRUP761 corpus gate
@@ -554,7 +553,7 @@ Phase 19 completeness pass 313 tightens archived live Git matrix evidence again.
 
 ### SFTP v4-v6 interop evidence
 
-`../ssh_lib_build/bin/tools/run_sftp_v4_v6_interop` can write a deterministic report when `SSH_LIB_TEST_SFTP_V4_REPORT` is set. Default verification remains public-network-free, but release profiles that have access to a v4-v6 SFTP server can set `SSH_LIB_REQUIRE_SFTP_V4_REPORT=1` and run `../ssh_lib_build/bin/tools/check_sftp_v4_v6_interop_report` to require exactly one passing record for each version in `SSH_LIB_REQUIRED_SFTP_V4_VERSIONS` (default `4,5,6`).
+`bin/tools/run_sftp_v4_v6_interop` can write a deterministic report when `SSH_LIB_TEST_SFTP_V4_REPORT` is set. Default verification remains public-network-free, but release profiles that have access to a v4-v6 SFTP server can set `SSH_LIB_REQUIRE_SFTP_V4_REPORT=1` and run `bin/tools/check_sftp_v4_v6_interop_report` to require exactly one passing record for each version in `SSH_LIB_REQUIRED_SFTP_V4_VERSIONS` (default `4,5,6`).
 
 
 ### SFTP parser conformance and fuzzing
@@ -564,7 +563,7 @@ The deterministic Fuzz_Lite fixture now includes SFTP version-packet conformance
 
 ## SFTP fuzzer seed corpus
 
-Run `SSH_LIB_SFTP_FUZZ_REPORT=/tmp/sftp_fuzz_report ../ssh_lib_build/bin/tools/run_sftp_fuzzer_seed_corpus` to rebuild the standalone SFTP packet fuzzer and execute every deterministic seed. The harness has explicit modes for version negotiation, status, handle, data, name, attrs, extended reply, check-file, limits, and statvfs reply parsers. The report records seed pass/fail counts and whether external coverage-guided fuzzers are installed, including AFL++, honggfuzz, and cargo-afl.
+Run `SSH_LIB_SFTP_FUZZ_REPORT=/tmp/sftp_fuzz_report bin/tools/run_sftp_fuzzer_seed_corpus` to rebuild the standalone SFTP packet fuzzer and execute every deterministic seed. The harness has explicit modes for version negotiation, status, handle, data, name, attrs, extended reply, check-file, limits, and statvfs reply parsers. The report records seed pass/fail counts and whether external coverage-guided fuzzers are installed, including AFL++, honggfuzz, and cargo-afl.
 
 Phase 19 completeness pass 315 completes the ProxyCommand support pass: subprocess pipe I/O now waits with configured timeouts, `Connect_Timeout_MS` is used as the fallback ProxyCommand pipe timeout, missing `sh` fails closed, deterministic fixtures cover `%h`, `%n`, `%p`, `%r`, `%%`, unknown percent preservation, trailing percent preservation, and direct `Proxy_Command => "none"`, and the opt-in live ProxyCommand suite includes both local `nc %h %p` interoperability evidence and a failure scenario for non-SSH subprocess output.
 

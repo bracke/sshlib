@@ -68,19 +68,10 @@ procedure Check_Package_Tree is
 
    function Is_Forbidden_Directory (Name_Text : String) return Boolean is
    begin
-      if Source_Worktree_Mode
-        and then
-          (Name_Text = ".git"
-           or else Name_Text = "obj"
-           or else Name_Text = "bin"
-           or else Name_Text = "coverage")
-      then
-         return False;
-      end if;
-
       return Name_Text = ".git"
         or else Name_Text = "obj"
         or else Name_Text = "bin"
+        or else Name_Text = "lib"
         or else Name_Text = "coverage";
    end Is_Forbidden_Directory;
 
@@ -105,16 +96,10 @@ procedure Check_Package_Tree is
               Ada.Directories.Kind (Directory_Item);
          begin
             if Kind_Value = Ada.Directories.Directory then
-               if Source_Worktree_Mode
-                 and then
-                   (Name_Text = ".git"
-                    or else Name_Text = "obj"
-                    or else Name_Text = "bin"
-                    or else Name_Text = "coverage")
-               then
-                  null;
-               elsif Is_Forbidden_Directory (Name_Text) then
-                  Fail ("forbidden directory in package tree: " & Full_Path);
+               if Is_Forbidden_Directory (Name_Text) then
+                  if not Source_Worktree_Mode then
+                     Fail ("forbidden directory in package tree: " & Full_Path);
+                  end if;
                elsif Name_Text /= "." and then Name_Text /= ".." then
                   Scan (Full_Path);
                end if;

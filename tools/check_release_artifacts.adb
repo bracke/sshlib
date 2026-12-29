@@ -27,41 +27,30 @@ procedure Check_Release_Artifacts is
       end if;
    end Require_Executable;
 
-   procedure Require_Executable_One_Of (Primary_Path : String; Fallback_Path : String) is
-   begin
-      if not Exists_Executable (Primary_Path)
-        and then not Exists_Executable (Fallback_Path)
-      then
-         Fail
-           ("missing built release executable: " & Primary_Path
-            & " or " & Fallback_Path);
-      end if;
-   end Require_Executable_One_Of;
-
    procedure Require_Tool (Name_Text : String) is
    begin
-      Require_Executable ("../ssh_lib_build/bin/tools/" & Name_Text);
+      Require_Executable ("bin/tools/" & Name_Text);
    end Require_Tool;
 
    procedure Require_Security_Test (Name_Text : String) is
    begin
-      Require_Executable ("../ssh_lib_build/bin/tests_security/" & Name_Text);
+      Require_Executable ("bin/tests_security/" & Name_Text);
    end Require_Security_Test;
 
 begin
    Ada.Text_IO.Put_Line ("Phase 19 release artifact guard");
    Ada.Text_IO.Put_Line ("Run this after all release gprbuild commands and before accepting the release run.");
 
-   Require_Executable_One_Of ("../ssh_lib_build/bin/tests/main", "tests/bin/main");
-   Require_Executable ("../ssh_lib_build/bin/api_stability/api_stability_main");
-   Require_Executable ("../ssh_lib_build/bin/package_smoke/package_smoke_main");
-   Require_Executable ("../ssh_lib_build/bin/version_integration/version_ssh_shape");
-   Require_Executable ("../ssh_lib_build/bin/version_integration/test_version_fixture");
-   Require_Executable ("../ssh_lib_build/bin/version_integration/test_version_adapter_consumption");
-   Require_Executable ("../ssh_lib_build/bin/examples/git_remote_prepare");
-   Require_Executable ("../ssh_lib_build/bin/examples/git_remote_resolve");
-   Require_Executable ("../ssh_lib_build/bin/examples/git_command_quote");
-   Require_Executable ("../ssh_lib_build/bin/examples/local_fixture_upload_pack");
+   Require_Executable ("tests/bin/main");
+   Require_Executable ("bin/api_stability/api_stability_main");
+   Require_Executable ("bin/package_smoke/package_smoke_main");
+   Require_Executable ("bin/version_integration/version_ssh_shape");
+   Require_Executable ("bin/version_integration/test_version_fixture");
+   Require_Executable ("bin/version_integration/test_version_adapter_consumption");
+   Require_Executable ("bin/examples/git_remote_prepare");
+   Require_Executable ("bin/examples/git_remote_resolve");
+   Require_Executable ("bin/examples/git_command_quote");
+   Require_Executable ("bin/examples/local_fixture_upload_pack");
 
    Require_Security_Test ("test_host_key_negative");
    Require_Security_Test ("test_algorithm_negative");

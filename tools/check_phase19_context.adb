@@ -46,7 +46,7 @@ procedure Check_Phase19_Context is
    begin
       Require_File ("tests/security/" & Base_Name & ".adb");
       Require_Text ("tests/security/security_tests.gpr", Base_Name & ".adb");
-      Require_Text ("docs/TESTING.md", "../ssh_lib_build/bin/tests_security/" & Base_Name);
+      Require_Text ("docs/TESTING.md", "bin/tests_security/" & Base_Name);
    end Require_Security_Test;
 
 begin
@@ -131,12 +131,13 @@ begin
    Require_Text ("docs/TESTING.md", "alr build");
    Require_Text ("docs/TESTING.md", "cd tests && alr exec -- gprbuild -P tests.gpr");
    Require_Text ("docs/TESTING.md", "cd tests && alr exec -- gprbuild -P security/security_tests.gpr");
-   Require_Text ("docs/TESTING.md", "alr exec -- gprbuild -P tests/version_integration/version_integration.gpr");
+   Require_Text
+     ("docs/TESTING.md", "(cd tests && alr exec -- gprbuild -P version_integration/version_integration.gpr)");
    Require_Text ("docs/TESTING.md", "alr exec -- gprbuild -P examples/examples.gpr");
-   Require_Text ("docs/TESTING.md", "alr exec -- gprbuild -P tools/tools.gpr");
-   Require_Text ("docs/TESTING.md", "../ssh_lib_build/bin/tools/check_phase19_context");
-   Require_Text ("docs/TESTING.md", "../ssh_lib_build/bin/tools/check_no_subprocess --self-test");
-   Require_Text ("docs/TESTING.md", "../ssh_lib_build/bin/tools/check_sensitive_logging --self-test");
+   Require_Text ("docs/TESTING.md", "alr -C tools build");
+   Require_Text ("docs/TESTING.md", "bin/tools/check_phase19_context");
+   Require_Text ("docs/TESTING.md", "bin/tools/check_no_subprocess --self-test");
+   Require_Text ("docs/TESTING.md", "bin/tools/check_sensitive_logging --self-test");
 
    Require_Text ("tests/src/main.adb", "Run_Phase_19_Security_Audit_Tests");
    Require_Text ("tests/src/main.adb", "Run_Phase_19_Fuzz_Lite_Fixture_Tests");

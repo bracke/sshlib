@@ -3,8 +3,8 @@ with "config/ssh_lib_examples_config.gpr";
 project Manual_Examples is
    for Source_Dirs use (".", "config");
    for Main use ("manual_git_upload_pack_probe.adb");
-   for Object_Dir use "../../ssh_lib_build/obj/manual_examples/" & SSH_Lib_Examples_Config.Build_Profile;
-   for Exec_Dir use "../../ssh_lib_build/bin/manual_examples";
+   for Object_Dir use "../obj/manual_examples/" & SSH_Lib_Examples_Config.Build_Profile;
+   for Exec_Dir use "../bin/manual_examples";
    for Create_Missing_Dirs use "True";
 
    package Compiler is

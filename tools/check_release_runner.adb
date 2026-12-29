@@ -72,9 +72,9 @@ begin
    Require_Text ("tools/run_release_validation.adb", "Test_Bin & ""/main""");
    Require_Text ("tools/run_release_validation.adb", "tests/security/security_tests.gpr");
    Require_Text ("tools/run_release_validation.adb", "test_fuzz_lite");
-   Require_Text ("tools/run_release_validation.adb", "tests/version_integration/version_integration.gpr");
+   Require_Text ("tools/run_release_validation.adb", "version_integration/version_integration.gpr");
    Require_Text ("tools/run_release_validation.adb", "examples/examples.gpr");
-   Require_Text ("tools/run_release_validation.adb", "tools/tools.gpr");
+   Require_Text ("tools/run_release_validation.adb", "new String'(""tools"")");
    Require_Text ("tools/run_release_validation.adb", "check_no_subprocess");
    Require_Text ("tools/run_release_validation.adb", "check_sensitive_logging");
    Require_Text ("tools/run_release_validation.adb", "--self-test");

@@ -35,7 +35,7 @@ run:
 
 ```text
 alr exec -- gprbuild -P tests/security/security_tests.gpr
-../ssh_lib_build/bin/tests_security/test_side_channel_assurance
+bin/tests_security/test_side_channel_assurance
 ```
 
 The release checklist must also review the manifest entries for any primitive
@@ -45,5 +45,5 @@ whose source file changed since the previous release.
 Side-channel assurance audit tool:
 
 ```text
-../ssh_lib_build/bin/tools/check_side_channel_assurance
+bin/tools/check_side_channel_assurance
 ```

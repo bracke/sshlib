@@ -13,7 +13,7 @@ procedure Run_SFTP_Fuzzer_Seed_Corpus is
    Failed_Count  : Natural := 0;
 
    Harness_Path : constant String :=
-     "ssh_lib_build/bin/tests_fuzz/sftp_packet_fuzzer";
+     "bin/tests_fuzz/sftp_packet_fuzzer";
    Seed_Root    : constant String :=
      "tests/vectors/sftp/packet_fuzzer_seeds";
    Report_Path  : constant String :=

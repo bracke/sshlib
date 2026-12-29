@@ -128,40 +128,40 @@ Required release commands include:
 
 ```sh
 alr exec -- gprbuild -P tests/security/security_tests.gpr
-../ssh_lib_build/bin/tests_security/test_host_key_negative
-../ssh_lib_build/bin/tests_security/test_algorithm_negative
-../ssh_lib_build/bin/tests_security/test_algorithm_security
-../ssh_lib_build/bin/tests_security/test_crypto_primitives
-../ssh_lib_build/bin/tests_security/test_pq_external_kats
-../ssh_lib_build/bin/tests_security/test_hybrid_pq_readiness
-../ssh_lib_build/bin/tests_security/test_hybrid_pq_openssh_transcripts
-../ssh_lib_build/bin/tests_security/test_side_channel_assurance
-../ssh_lib_build/bin/tests_security/test_auth_negative
-../ssh_lib_build/bin/tests_security/test_packet_protection_negative
-../ssh_lib_build/bin/tests_security/test_command_quoting_negative
-../ssh_lib_build/bin/tests_security/test_binary_stream_negative
-../ssh_lib_build/bin/tests_security/test_timeout_dirty_negative
-../ssh_lib_build/bin/tests_security/test_resource_bounds
-../ssh_lib_build/bin/tests_security/test_exception_mapping
-../ssh_lib_build/bin/tests_security/test_config_security
-../ssh_lib_build/bin/tests_security/test_auth_security
-../ssh_lib_build/bin/tests_security/test_auth_malformed_inputs
-../ssh_lib_build/bin/tests_security/test_agent_transport_security
-../ssh_lib_build/bin/tests_security/test_live_channel_transport
-../ssh_lib_build/bin/tests_security/test_live_git_e2e
-../ssh_lib_build/bin/tests_security/test_live_git_interop_matrix
-../ssh_lib_build/bin/tests_security/test_live_proxycommand_transport
-../ssh_lib_build/bin/tests_security/test_live_proxyjump_transport
-../ssh_lib_build/bin/tests_security/test_live_rekey_transport
-../ssh_lib_build/bin/tests_security/test_transport_messages
-../ssh_lib_build/bin/tests_security/test_fuzz_lite
-../ssh_lib_build/bin/tests_security/test_hostile_transcripts
-../ssh_lib_build/bin/tests_security/test_session_open_success_security
-../ssh_lib_build/bin/tests_security/test_open_runtime_security
-../ssh_lib_build/bin/tests_security/test_phase19_matrix_coverage
-../ssh_lib_build/bin/tests_security/test_phase19_invariant_coverage
-../ssh_lib_build/bin/tests_security/test_status_mapping_matrix
-../ssh_lib_build/bin/tests_security/test_phase19_context_compliance
+bin/tests_security/test_host_key_negative
+bin/tests_security/test_algorithm_negative
+bin/tests_security/test_algorithm_security
+bin/tests_security/test_crypto_primitives
+bin/tests_security/test_pq_external_kats
+bin/tests_security/test_hybrid_pq_readiness
+bin/tests_security/test_hybrid_pq_openssh_transcripts
+bin/tests_security/test_side_channel_assurance
+bin/tests_security/test_auth_negative
+bin/tests_security/test_packet_protection_negative
+bin/tests_security/test_command_quoting_negative
+bin/tests_security/test_binary_stream_negative
+bin/tests_security/test_timeout_dirty_negative
+bin/tests_security/test_resource_bounds
+bin/tests_security/test_exception_mapping
+bin/tests_security/test_config_security
+bin/tests_security/test_auth_security
+bin/tests_security/test_auth_malformed_inputs
+bin/tests_security/test_agent_transport_security
+bin/tests_security/test_live_channel_transport
+bin/tests_security/test_live_git_e2e
+bin/tests_security/test_live_git_interop_matrix
+bin/tests_security/test_live_proxycommand_transport
+bin/tests_security/test_live_proxyjump_transport
+bin/tests_security/test_live_rekey_transport
+bin/tests_security/test_transport_messages
+bin/tests_security/test_fuzz_lite
+bin/tests_security/test_hostile_transcripts
+bin/tests_security/test_session_open_success_security
+bin/tests_security/test_open_runtime_security
+bin/tests_security/test_phase19_matrix_coverage
+bin/tests_security/test_phase19_invariant_coverage
+bin/tests_security/test_status_mapping_matrix
+bin/tests_security/test_phase19_context_compliance
 ```
 
 
@@ -250,10 +250,10 @@ Pass 20 strengthens the sensitive-logging release guard. `check_sensitive_loggin
 Pass 23 makes audit-tool behavior testable. Release verification now runs:
 
 ```sh
-../ssh_lib_build/bin/tools/check_no_subprocess --self-test
-../ssh_lib_build/bin/tools/check_no_subprocess
-../ssh_lib_build/bin/tools/check_sensitive_logging --self-test
-../ssh_lib_build/bin/tools/check_sensitive_logging
+bin/tools/check_no_subprocess --self-test
+bin/tools/check_no_subprocess
+bin/tools/check_sensitive_logging --self-test
+bin/tools/check_sensitive_logging
 ```
 
 The self-tests use deliberate blocked and allowed fixtures embedded in the tools. They do not invoke local shells or subprocesses.
@@ -282,7 +282,7 @@ Added `test_crypto_primitives.adb` for native group14 Diffie-Hellman and RSA SHA
 `test_agent_transport_security` covers the real Ada ssh-agent transport/client boundary added in pass 29. The executable is mandatory in the split security release path and verifies deterministic failure/cleanup behavior without depending on a real user agent socket.
 
 ```sh
-../ssh_lib_build/bin/tests_security/test_agent_transport_security
+bin/tests_security/test_agent_transport_security
 ```
 
 
@@ -304,7 +304,7 @@ Phase 19 completeness pass 32 adds `check_release_sequence`, an Ada-only release
 
 This pass adds `test_phase19_context_compliance` and `check_phase19_context`. The test and tool compare the tree against the original Phase 19 context requirements: required packages/tools, mandatory security suites, security documentation sections, release-command coverage, secure defaults, status mappings, binary sentinel coverage, no-subprocess/no-secret-logging guards, and the explicit live-runtime fail-closed boundary.
 
-../ssh_lib_build/bin/tests_security/test_open_runtime_security
+bin/tests_security/test_open_runtime_security
 
 `test_open_runtime_security.adb` runs `SSH_Lib.Tests.Fixtures.Open_Runtime.Assert_Public_Open_Runtime_Gates`. It covers the public `Sessions.Open` runtime path directly: the reserved deterministic local runtime host reaches `Ok` only after all centralized success gates are complete, while ordinary hosts still fail closed rather than exposing partial sessions.
 
@@ -337,7 +337,7 @@ live runtime backend limits documented in the security review.
 
 ### Phase 19 completeness pass 41
 
-check_release_runner: `../ssh_lib_build/bin/tools/run_release_validation` is the deterministic local release runner. It fails closed on missing toolchain/artifacts, runs the integrated suite, split security suite, version-integration suite, deterministic examples, and all audit guards, and excludes manual/public-network examples from the default path.
+check_release_runner: `bin/tools/run_release_validation` is the deterministic local release runner. It fails closed on missing toolchain/artifacts, runs the integrated suite, split security suite, version-integration suite, deterministic examples, and all audit guards, and excludes manual/public-network examples from the default path.
 
 ## Phase 19 completeness pass 42 — runtime boundary inventory
 
@@ -513,7 +513,7 @@ Pass 284 adds a dedicated `test_pq_external_kats` executable and bundled PQ KAT 
 Side-channel assurance audit tool:
 
 ```text
-../ssh_lib_build/bin/tools/check_side_channel_assurance
+bin/tools/check_side_channel_assurance
 ```
 
 ## Phase 19 Completeness Pass 289
@@ -549,7 +549,7 @@ Boundary: the official NIST ACVP JSON corpus itself is not bundled in this archi
 Formal side-channel proof gate:
 
 ```text
-../ssh_lib_build/bin/tools/check_formal_side_channel_proof
+bin/tools/check_formal_side_channel_proof
 ```
 
 ### Phase 19 pass 292 hybrid/PQ readiness gate
@@ -614,7 +614,7 @@ Phase 19 completeness pass 313 tightens archived live Git matrix evidence again.
 
 ## SFTP fuzzer seed corpus
 
-Run `SSH_LIB_SFTP_FUZZ_REPORT=/tmp/sftp_fuzz_report ../ssh_lib_build/bin/tools/run_sftp_fuzzer_seed_corpus` to rebuild the standalone SFTP packet fuzzer and execute every deterministic seed. The harness has explicit modes for version negotiation, status, handle, data, name, attrs, extended reply, check-file, limits, and statvfs reply parsers. The report records seed pass/fail counts and whether external coverage-guided fuzzers are installed, including AFL++, honggfuzz, and cargo-afl.
+Run `SSH_LIB_SFTP_FUZZ_REPORT=/tmp/sftp_fuzz_report bin/tools/run_sftp_fuzzer_seed_corpus` to rebuild the standalone SFTP packet fuzzer and execute every deterministic seed. The harness has explicit modes for version negotiation, status, handle, data, name, attrs, extended reply, check-file, limits, and statvfs reply parsers. The report records seed pass/fail counts and whether external coverage-guided fuzzers are installed, including AFL++, honggfuzz, and cargo-afl.
 
 Phase 19 completeness pass 315 completes the ProxyCommand support pass: subprocess pipe I/O now waits with configured timeouts, `Connect_Timeout_MS` is used as the fallback ProxyCommand pipe timeout, missing `sh` fails closed, deterministic fixtures cover `%h`, `%n`, `%p`, `%r`, `%%`, unknown percent preservation, trailing percent preservation, and direct `Proxy_Command => "none"`, and the opt-in live ProxyCommand suite includes both local `nc %h %p` interoperability evidence and a failure scenario for non-SSH subprocess output.
 

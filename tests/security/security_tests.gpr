@@ -42,8 +42,8 @@ project Security_Tests is
       "test_phase19_context_compliance.adb");
    --  Exec_Dir is hard-coded in tools/check_release_artifacts.adb; do not move it.
    for Object_Dir use
-     "../../../ssh_lib_build/obj/tests_security/" & SSH_Lib_Security_Tests_Config.Build_Profile;
-   for Exec_Dir use "../../../ssh_lib_build/bin/tests_security";
+     "../../obj/tests_security/" & SSH_Lib_Security_Tests_Config.Build_Profile;
+   for Exec_Dir use "../../bin/tests_security";
    for Create_Missing_Dirs use "True";
 
    package Compiler is

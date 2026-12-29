@@ -9,6 +9,8 @@ with SSH_Lib.Sessions;
 
 procedure Manual_Git_Upload_Pack_Probe is
    use Ada.Strings.Unbounded;
+   use type Ada.Streams.Stream_Element_Offset;
+   use type CryptoLib.Errors.Status;
 
    Options      : SSH_Lib.Sessions.Session_Options;
    Session_Item : SSH_Lib.Sessions.Session;
@@ -21,17 +23,16 @@ procedure Manual_Git_Upload_Pack_Probe is
    Byte_Count   : Natural := 0;
 
    Probe_Request : constant Ada.Streams.Stream_Element_Array (1 .. 54) :=
-     (16#30#, 16#30#, 16#33#, 16#32#, 16#77#, 16#61#, 16#6E#, 16#74#,
+     [16#30#, 16#30#, 16#33#, 16#32#, 16#77#, 16#61#, 16#6E#, 16#74#,
       16#20#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#,
       16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#,
       16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#,
       16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#,
       16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#, 16#31#,
-      16#31#, 16#0A#, 16#30#, 16#30#, 16#30#, 16#30#);
+      16#31#, 16#0A#, 16#30#, 16#30#, 16#30#, 16#30#];
 
    function Image (Value : CryptoLib.Errors.Status) return String is
-      use type CryptoLib.Errors.Status;
-begin
+   begin
       return CryptoLib.Errors.Status'Image (Value);
    end Image;
 begin

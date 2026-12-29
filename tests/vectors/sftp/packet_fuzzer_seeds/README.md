@@ -14,4 +14,4 @@ Root-level `.bin` files target the version parser for backward-compatible one-ar
 - `limits`
 - `statvfs`
 
-Run all deterministic seeds with `../ssh_lib_build/bin/tools/run_sftp_fuzzer_seed_corpus`.
+Run all deterministic seeds with `bin/tools/run_sftp_fuzzer_seed_corpus`.

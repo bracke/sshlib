@@ -7,8 +7,8 @@ project Fuzz_Tests is
    for Source_Dirs use (".", "config");
    for Main use ("sftp_packet_fuzzer.adb");
    --  Exec_Dir is hard-coded in tools/run_sftp_fuzzer_seed_corpus.adb; do not move it.
-   for Object_Dir use "../../ssh_lib_build/obj/tests_fuzz/" & SSH_Lib_Fuzz_Tests_Config.Build_Profile;
-   for Exec_Dir use "../../ssh_lib_build/bin/tests_fuzz";
+   for Object_Dir use "../../obj/tests_fuzz/" & SSH_Lib_Fuzz_Tests_Config.Build_Profile;
+   for Exec_Dir use "../../bin/tests_fuzz";
    for Create_Missing_Dirs use "True";
 
    package Compiler is
