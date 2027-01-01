@@ -7,7 +7,6 @@ with SSH_Lib.Protocol.Buffers;
 --  authentication: the session identifier followed by the userauth-request
 --  fields (user name, service, method, algorithm, and public-key blob).
 package SSH_Lib.Protocol.Signature_Requests is
-   pragma Preelaborate;
 
    --  Build the to-be-signed data for a "publickey" userauth request: the
    --  session identifier prefixed to the userauth-request fields.

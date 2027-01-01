@@ -15,32 +15,39 @@ library project SSH_Lib is
    for Create_Missing_Dirs use "True";
    for Library_Name use "ssh_lib";
    for Library_Kind use "static";
-   for Library_Interface use
-     ("SSH_Lib",
-      "SSH_Lib.Clients",
-      "SSH_Lib.Sessions",
-      "SSH_Lib.Channels",
-      "SSH_Lib.Known_Hosts",
-      "SSH_Lib.Keys",
-      "SSH_Lib.Config",
-      "SSH_Lib.Config_Apply",
-      "SSH_Lib.Mux",
-      "SSH_Lib.Platform",
-      "SSH_Lib.Platform.FD_Passing",
-      "SSH_Lib.Git",
-      "SSH_Lib.SCP",
-      "SSH_Lib.File_Transfer",
-      "SSH_Lib.SFTP",
-      "SSH_Lib.Forwarding",
-      "SSH_Lib.Security_Keys",
-      "SSH_Lib.Remote_Names",
-      "SSH_Lib.Git_Transport",
-      "SSH_Lib.Protocol",
-      "SSH_Lib.Protocol.Buffers",
-      "SSH_Lib.Protocol.Protected_Packets",
-      "SSH_Lib.Protocol.Packets",
-      "SSH_Lib.Sessions.Live_Attachment",
-      "SSH_Lib.Sessions.Live_Transcript");
+   --  Not a standalone library on Windows: its partial link leaves the unwind
+   --  tables corrupt there, and an exception's traceback then ends the program.
+   case SSH_Lib_Config.Alire_Host_OS is
+      when "windows" =>
+         null;
+      when others =>
+         for Library_Interface use
+           ("SSH_Lib",
+            "SSH_Lib.Clients",
+            "SSH_Lib.Sessions",
+            "SSH_Lib.Channels",
+            "SSH_Lib.Known_Hosts",
+            "SSH_Lib.Keys",
+            "SSH_Lib.Config",
+            "SSH_Lib.Config_Apply",
+            "SSH_Lib.Mux",
+            "SSH_Lib.Platform",
+            "SSH_Lib.Platform.FD_Passing",
+            "SSH_Lib.Git",
+            "SSH_Lib.SCP",
+            "SSH_Lib.File_Transfer",
+            "SSH_Lib.SFTP",
+            "SSH_Lib.Forwarding",
+            "SSH_Lib.Security_Keys",
+            "SSH_Lib.Remote_Names",
+            "SSH_Lib.Git_Transport",
+            "SSH_Lib.Protocol",
+            "SSH_Lib.Protocol.Buffers",
+            "SSH_Lib.Protocol.Protected_Packets",
+            "SSH_Lib.Protocol.Packets",
+            "SSH_Lib.Sessions.Live_Attachment",
+            "SSH_Lib.Sessions.Live_Transcript");
+   end case;
 
    package Compiler is
       for Default_Switches ("Ada") use SSH_Lib_Config.Ada_Compiler_Switches & ("-gnat2022", "-gnatyM120", "-gnatX", "-gnata", "-gnatVa", "-gnatW8");

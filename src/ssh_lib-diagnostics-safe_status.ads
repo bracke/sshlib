@@ -5,7 +5,7 @@ with CryptoLib.Errors;
 --  Lets a sequence of steps be reduced to the first decisive failure,
 --  preserving the earliest error rather than letting a later Ok mask it.
 package SSH_Lib.Diagnostics.Safe_Status is
-   pragma Pure;
+   pragma Preelaborate;
 
    --  Return the first status that represents a decisive failure, keeping the
    --  earlier error when one is already present.
